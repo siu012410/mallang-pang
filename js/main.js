@@ -91,7 +91,7 @@ function startMatch(seed, rules) {
   $('touch').hidden = !(matchMedia('(pointer:coarse)').matches && S.mode !== 'local');
   updateHeader();
   show('game');
-  SFX.play('ready');
+  if (S.mode === 'cpu') { S.count = 0; showTalk(); } else SFX.play('ready');
 }
 
 function finish(winner) {
@@ -151,7 +151,42 @@ function updateHeader() {
   $('name0').textContent = S.names[0];
   $('name1').textContent = S.mode === 'solo' ? '' : S.names[1];
   $('wins').textContent = S.mode === 'solo' ? '혼자 연습' : S.mode === 'cpu' ? `스테이지 ${S.stage + 1}` : `${S.wins[0]} - ${S.wins[1]}`;
+  // 가운데 칸: 스테이지와 상대 얼굴
+  if (S.mode === 'cpu') {
+    const lv = CPU_STAGES[S.stage];
+    $('stageLabel').textContent = `STAGE ${S.stage + 1}`;
+    $('portrait').textContent = lv.emoji;
+  } else {
+    $('stageLabel').textContent = S.mode === 'solo' ? 'ENDLESS' : 'VS';
+    $('portrait').textContent = '';
+  }
 }
+
+// 경기 전 대사 (오리지널 캐릭터)
+const CPU_LINES = [
+  '흐물흐물~ 나랑 같이 놀아 줄 거야?',
+  '하아암… 빨리 끝내고 다시 잘래…',
+  '어머어머! 너 연쇄 할 줄 알아? 나는 진짜 잘하는데~',
+  '흥, 꼬리는 하나뿐이어도 실력은 진짜야.',
+  '느려 보여도 내 판은 절대 안 무너진다.',
+  '번쩍! 눈 깜빡하면 벌써 끝나 있을걸?',
+  '네 판도 꽁꽁 얼려 줄게. 후후.',
+  '여기까지 오다니 대단하군. 하지만 왕좌는 못 넘긴다!',
+];
+function showTalk() {
+  const lv = CPU_STAGES[S.stage];
+  $('talkFace').textContent = lv.emoji;
+  $('talkName').textContent = lv.name;
+  $('talkText').textContent = CPU_LINES[S.stage];
+  $('talk').hidden = false;
+  S.talk = true;
+}
+function endTalk() {
+  if (!S.talk) return;
+  S.talk = false; $('talk').hidden = true; S.count = 120; SFX.play('ready');
+}
+$('talk').addEventListener('pointerdown', endTalk);
+addEventListener('keydown', e => { if (S.talk && !e.repeat) endTalk(); });
 
 function togglePause() {
   S.paused = !S.paused;
@@ -161,7 +196,7 @@ function togglePause() {
 
 // ── 메인 루프 (고정 60fps) ──
 function step() {
-  if (S.screen !== 'game' || S.paused) { pressed.clear(); return; }
+  if (S.screen !== 'game' || S.paused || S.talk) { pressed.clear(); return; }
   S.frame++;
   const c = $('center');
   if (S.count > 0) {
@@ -251,7 +286,7 @@ $('btnMenu').onclick = () => { if (S.mode === 'online' && !confirm('대전에서
 
 function leaveToMenu() {
   if (S.mode === 'online') Net.close();
-  S.boards = []; S.remote = null; S.paused = false;
+  S.boards = []; S.remote = null; S.paused = false; S.talk = false; $('talk').hidden = true;
   $('result').hidden = true; $('center').className = 'center-msg';
   history.replaceState(null, '', location.pathname);
   show('menu');

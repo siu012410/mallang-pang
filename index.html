@@ -82,21 +82,37 @@
     <div class="field-row">
       <div class="pl" id="pl0">
         <div class="bwrap"><canvas id="b0" width="240" height="516"></canvas><div class="bmsg" id="msg0"></div></div>
-        <div class="score" id="score0">00000000</div>
       </div>
       <div class="mid">
+        <div class="nlabel">NEXT</div>
         <div class="nexts">
           <canvas id="n0" width="64" height="150"></canvas>
           <canvas id="n1" width="64" height="150" class="p2only"></canvas>
         </div>
+        <div class="stagebox">
+          <div class="stagelabel" id="stageLabel"></div>
+          <div class="portrait" id="portrait"></div>
+        </div>
         <div class="midinfo" id="midinfo"></div>
+        <div class="scores">
+          <div class="slabel">SCORE</div>
+          <div class="score p1" id="score0">00000000</div>
+          <div class="score p2 p2only" id="score1">00000000</div>
+        </div>
       </div>
       <div class="pl p2only" id="pl1">
         <div class="bwrap"><canvas id="b1" width="240" height="516"></canvas><div class="bmsg" id="msg1"></div></div>
-        <div class="score" id="score1">00000000</div>
       </div>
     </div>
     <div id="center" class="center-msg"></div>
+    <div id="talk" class="talk" hidden>
+      <div class="talk-face" id="talkFace"></div>
+      <div class="talk-body">
+        <div class="talk-name" id="talkName"></div>
+        <div class="talk-text" id="talkText"></div>
+        <div class="talk-hint">아무 키나 누르면 시작</div>
+      </div>
+    </div>
   </div>
   <div id="touch" hidden>
     <button data-k="TCcw">⟲</button>

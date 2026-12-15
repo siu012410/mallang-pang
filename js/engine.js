@@ -380,7 +380,7 @@ class Board {
       n: [this.seq(this.idx), this.seq(this.idx + 1)],
       sc: this.score, inc: this.incC + this.incP,
       pop: this.popSet, pt: this.timer, st: this.state,
-      fx: this.fx, dt: this.deadT, mc: this.maxChain, f: this.frame,
+      fx: this.fx, dt: this.deadT, mc: this.maxChain, f: this.frame, ru: this.rules,
     };
   }
 }

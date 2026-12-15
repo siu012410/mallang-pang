@@ -96,3 +96,43 @@ input:focus { border-color: #ffd23d; }
 .rules { display: flex; gap: 14px; align-items: center; font-size: 17px; color: #d9ceff; flex-wrap: wrap; justify-content: center; }
 .rules label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
 .rules input { width: 18px; height: 18px; accent-color: #ffd23d; }
+
+/* ── 원작처럼: 돌벽 테두리 + 가운데 정보 칸 ── */
+body { background: #0d0f0c; }
+#game { background:
+  radial-gradient(circle at 20% 30%, rgba(90,110,80,.18) 0 18%, transparent 19%),
+  radial-gradient(circle at 70% 60%, rgba(90,110,80,.14) 0 14%, transparent 15%),
+  #101410; }
+.bwrap { border: 10px solid transparent; border-radius: 6px; box-shadow: 0 0 0 2px #2b3326, 0 10px 30px rgba(0,0,0,.6);
+  background: var(--stone) border-box; }
+.field-row { gap: 0; align-items: stretch; }
+.mid { width: 160px; height: 542px; justify-content: space-between; gap: 6px; padding: 10px 8px;
+  border: 10px solid transparent; border-left: 0; border-right: 0; background: var(--stone) border-box; position: relative; }
+.mid::before { content: ""; position: absolute; inset: 0; background: rgba(8,12,8,.55); }
+.mid > * { position: relative; }
+.nlabel, .slabel, .stagelabel { font-family: Consolas, monospace; font-weight: bold; letter-spacing: 2px; color: #9cff6a; text-shadow: 0 2px 0 #1d4a10; font-size: 18px; }
+.nexts { gap: 8px; }
+.nexts canvas.p2only { margin-top: 0; }
+.stagebox { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.stagelabel { color: #fff; font-size: 16px; text-shadow: 0 2px 0 #333; }
+.portrait { width: 120px; height: 120px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 74px; background: radial-gradient(circle at 50% 35%, #ffe9a8, #e08a3c); box-shadow: inset 0 0 0 4px #5a3a12, 0 4px 0 #1d1408; }
+.portrait:empty { display: none; }
+.midinfo { font-size: 20px; }
+.scores { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.score { margin: 0; font-size: 22px; letter-spacing: 2px; }
+.score.p1 { color: #ff8a8a; text-shadow: 0 2px 0 #6a1010; }
+.score.p2 { color: #8ad8ff; text-shadow: 0 2px 0 #10406a; }
+#stage.solo .mid { border-right: 10px solid transparent; }
+.pname { color: #e8f5d8; }
+.wins { color: #9cff6a; }
+
+/* 경기 전 대사 */
+.talk { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); width: 560px; display: flex; gap: 14px; align-items: center;
+  background: #fff8e6; color: #2a1a08; border: 4px solid #5a3a12; border-radius: 14px; padding: 12px 16px; box-shadow: 0 8px 0 rgba(0,0,0,.4); z-index: 5; }
+.talk[hidden] { display: none; }
+.talk-face { font-size: 56px; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; background: #ffe2a0; border-radius: 12px; flex: none; }
+.talk-name { font-size: 18px; color: #a0520c; }
+.talk-text { font-size: 22px; line-height: 1.35; }
+.talk-hint { font-size: 13px; color: #8a7a60; margin-top: 4px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }

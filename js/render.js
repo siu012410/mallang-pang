@@ -93,7 +93,7 @@ function drawStar(ctx, x, y, R, r) {
 }
 
 function drawTray(ctx, n) {
-  ctx.fillStyle = '#16122a'; ctx.fillRect(0, 0, FW, TRAY);
+  ctx.fillStyle = '#0b100e'; ctx.fillRect(0, 0, FW, TRAY);
   const UNITS = [[720, 'crown'], [360, 'moon'], [180, 'star'], [30, 'rock'], [6, 'big'], [1, 'small']];
   const icons = [];
   for (const [u, k] of UNITS) while (n >= u && icons.length < 6) { icons.push(k); n -= u; }
@@ -112,7 +112,7 @@ function drawTray(ctx, n) {
       ctx.fillStyle = '#ffd23d'; drawStar(ctx, x, y, 15, 6.5); ctx.fill(); ctx.strokeStyle = '#b07800'; ctx.lineWidth = 2; ctx.stroke();
     } else if (k === 'moon') {
       ctx.fillStyle = '#ffe680'; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill();
-      ctx.fillStyle = '#16122a'; ctx.beginPath(); ctx.arc(x + 7, y - 4, 12, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0b100e'; ctx.beginPath(); ctx.arc(x + 7, y - 4, 12, 0, 7); ctx.fill();
     } else if (k === 'crown') {
       ctx.fillStyle = '#ffc93a'; ctx.beginPath();
       ctx.moveTo(x - 15, y + 11); ctx.lineTo(x - 15, y - 8); ctx.lineTo(x - 7, y); ctx.lineTo(x, y - 13); ctx.lineTo(x + 7, y); ctx.lineTo(x + 15, y - 8); ctx.lineTo(x + 15, y + 11); ctx.closePath(); ctx.fill();
@@ -122,13 +122,26 @@ function drawTray(ctx, n) {
   });
 }
 
-function drawFieldBg(ctx) {
-  const g = ctx.createLinearGradient(0, 0, 0, FH);
-  g.addColorStop(0, '#231a45'); g.addColorStop(1, '#120d26');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, FW, FH);
-  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
-  for (let x = 1; x < W; x++) { ctx.beginPath(); ctx.moveTo(x * CELL + .5, 0); ctx.lineTo(x * CELL + .5, FH); ctx.stroke(); }
-  for (let y = 1; y < 12; y++) { ctx.beginPath(); ctx.moveTo(0, y * CELL + .5); ctx.lineTo(FW, y * CELL + .5); ctx.stroke(); }
+// 필드 바탕: 어두운 바탕 + 은은한 돌 무늬 (격자선 없음)
+let FIELD_TEX = null;
+function fieldTexture() {
+  if (FIELD_TEX) return FIELD_TEX;
+  const c = document.createElement('canvas'); c.width = FW; c.height = FH;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, FH);
+  g.addColorStop(0, '#16201c'); g.addColorStop(1, '#0b100e');
+  x.fillStyle = g; x.fillRect(0, 0, FW, FH);
+  const r = mulberry32(7);
+  for (let i = 0; i < 140; i++) {
+    const px = r() * FW, py = r() * FH, rr = 6 + r() * 16;
+    x.fillStyle = `rgba(${120 + r() * 60 | 0},${150 + r() * 50 | 0},${120 + r() * 40 | 0},${0.025 + r() * 0.03})`;
+    x.beginPath(); x.ellipse(px, py, rr, rr * (0.6 + r() * 0.4), r() * 3, 0, 7); x.fill();
+  }
+  return (FIELD_TEX = c);
+}
+function drawFieldBg(ctx, rules) {
+  ctx.drawImage(fieldTexture(), 0, 0);
+  if (rules !== 'tsu') return; // 1편에는 X 표시가 없음
   // 패배 지점 X 표시 (3번째 열 꼭대기)
   const cx = 2 * CELL + CELL / 2, cy = CELL / 2;
   ctx.strokeStyle = 'rgba(255,80,110,0.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
@@ -142,7 +155,7 @@ function drawBoard(ctx, s, frame) {
   ctx.save();
   ctx.translate(0, TRAY);
   ctx.beginPath(); ctx.rect(0, 0, FW, FH); ctx.clip();
-  drawFieldBg(ctx);
+  drawFieldBg(ctx, s && s.ru);
   if (!s) { ctx.restore(); return; }
 
   if (s.st === 'dead') { // 패배 시 필드가 아래로 무너짐
@@ -225,13 +238,14 @@ function drawBoard(ctx, s, frame) {
 function drawNext(ctx, s, frame) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = '#16122a'; roundRect(ctx, 2, 2, ctx.canvas.width - 4, ctx.canvas.height - 4, 10); ctx.fill();
+  ctx.fillStyle = '#0b100e'; roundRect(ctx, 2, 2, ctx.canvas.width - 4, ctx.canvas.height - 4, 8); ctx.fill();
   if (!s || !s.n) return;
   const draw = (pair, cx, top, sc) => {
     ctx.save(); ctx.translate(cx, top); ctx.scale(sc, sc);
     drawBlobs(ctx, [{ x: 0, y: CELL / 2, c: pair[1], mask: 0 }, { x: 0, y: CELL * 1.5, c: pair[0], mask: 0 }]);
     ctx.restore();
   };
+  if (s.ru === 'classic') { draw(s.n[0], ctx.canvas.width / 2, 28, 1); return; } // 1편은 NEXT 1개
   draw(s.n[0], ctx.canvas.width / 2 - 6, 10, 0.95);
   draw(s.n[1], ctx.canvas.width / 2 + 12, 92, 0.65);
 }
@@ -241,3 +255,21 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
+
+// 테두리용 돌벽 무늬 (코드로 직접 그림)
+(function makeStoneWall() {
+  const c = document.createElement('canvas'); c.width = 160; c.height = 160;
+  const x = c.getContext('2d'), r = mulberry32(42);
+  x.fillStyle = '#26301f'; x.fillRect(0, 0, 160, 160);
+  for (let i = 0; i < 70; i++) {
+    const px = r() * 160, py = r() * 160, rw = 9 + r() * 12, rh = 7 + r() * 9, a = r() * 3;
+    const tone = 70 + r() * 50 | 0;
+    for (const [dx, dy] of [[0, 0], [160, 0], [-160, 0], [0, 160], [0, -160]]) {
+      x.fillStyle = `rgb(${tone - 25},${tone},${tone - 30})`;
+      x.beginPath(); x.ellipse(px + dx, py + dy, rw, rh, a, 0, 7); x.fill();
+      x.fillStyle = 'rgba(255,255,230,0.18)';
+      x.beginPath(); x.ellipse(px + dx - rw * 0.3, py + dy - rh * 0.35, rw * 0.45, rh * 0.3, a, 0, 7); x.fill();
+    }
+  }
+  document.documentElement.style.setProperty('--stone', `url(${c.toDataURL()})`);
+})();
