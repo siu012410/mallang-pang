@@ -79,7 +79,7 @@ function startMatch(seed, rules) {
     if (S.mode === 'cpu') {
       const lv = CPU_STAGES[S.stage];
       S.ai = AI.controller(lv);
-      S.names = [myName(), `${lv.emoji} ${lv.name}`];
+      S.names = [myName(), `${lv.emoji} CPU`];
     }
   } else {
     S.boards = [new Board({
@@ -123,16 +123,16 @@ function showResult() {
     const lv = CPU_STAGES[S.stage];
     if (won && S.stage === CPU_STAGES.length - 1) {
       $('resTitle').textContent = '😎 아우라파밍 성공!';
-      $('resText').textContent = `가장 어려운 ${lv.name}을 이겼어요. 최대 ${b0.maxChain}연쇄`;
+      $('resText').textContent = `가장 어려운 난이도를 이겼어요. 최대 ${b0.maxChain}연쇄`;
       $('btnAgain').textContent = '한 판 더';
     } else if (won) {
       const nx = CPU_STAGES[S.stage + 1];
       $('resTitle').textContent = `${lv.label} 클리어!`;
-      $('resText').textContent = `다음은 ${nx.label}: ${nx.emoji} ${nx.name}`;
+      $('resText').textContent = `다음은 ${nx.emoji} ${nx.label}`;
       $('btnAgain').textContent = `${nx.label} 도전`;
     } else {
       $('resTitle').textContent = '졌어요…';
-      $('resText').textContent = `${lv.label} ${lv.emoji} ${lv.name}에게 다시 도전해요!`;
+      $('resText').textContent = `${lv.emoji} ${lv.label}에 다시 도전해요!`;
       $('btnAgain').textContent = '다시 도전';
     }
     $('result').hidden = false;
@@ -167,14 +167,14 @@ function updateHeader() {
 // 경기 전 대사 (오리지널 캐릭터)
 const CPU_LINES = [
   '흐물흐물~ 나랑 같이 놀아 줄 거야?',
-  '흥, 꼬리는 하나뿐이어도 실력은 진짜야.',
+  '흥, 이번엔 좀 봐주지 않을 거야.',
   '네 판도 꽁꽁 얼려 줄게. 후후.',
   '아우라 느껴져? 나 이기면 그 아우라 너 가져.',
 ];
 function showTalk() {
   const lv = CPU_STAGES[S.stage];
   $('talkFace').textContent = lv.emoji;
-  $('talkName').textContent = lv.name;
+  $('talkName').textContent = lv.label;
   $('talkText').textContent = CPU_LINES[S.stage];
   $('talk').hidden = false;
   S.talk = true;
@@ -264,7 +264,7 @@ function renderCpuList() {
   CPU_STAGES.forEach((lv, i) => {
     const b = document.createElement('button');
     b.className = 'cpu-pick lv' + i + (beat.includes(i) ? ' cleared' : '');
-    b.innerHTML = `<span class="cp-diff">${lv.label}</span><span class="cp-face">${lv.emoji}</span><span class="cp-name">${lv.name}</span>` +
+    b.innerHTML = `<span class="cp-diff">${lv.label}</span><span class="cp-face">${lv.emoji}</span>` +
       `<span class="cp-star">${'★'.repeat(i + 1)}</span>`;
     b.onclick = () => { SFX.play('select'); S.mode = 'cpu'; S.stage = i; S.cpuWon = false; startMatch(Math.random() * 2 ** 31 | 0); };
     list.appendChild(b);

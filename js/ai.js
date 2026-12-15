@@ -5,10 +5,10 @@
 
 // 난이도별 상대 (오리지널 캐릭터)
 const CPU_STAGES = [
-  { label: '쉬움', name: '꼬마 젤리', emoji: '🍮', think: 36, step: 11, soft: false, pot: false, look: false, fire: 1, noise: 3 },
-  { label: '어려움', name: '꼬리 여우', emoji: '🦊', think: 16, step: 6, soft: true, pot: true, look: false, fire: 3, noise: 0.9 },
-  { label: '매우 어려움', name: '얼음 마녀', emoji: '🧊', think: 8, step: 3, soft: true, pot: true, look: true, fire: 5, noise: 0.2 },
-  { label: '아우라파밍', name: '아우라 대왕', emoji: '😎', think: 3, step: 1, soft: true, pot: true, look: true, fire: 6, noise: 0 },
+  { label: '쉬움', emoji: '🍮', think: 36, step: 11, soft: false, pot: false, look: false, fire: 1, noise: 3 },
+  { label: '어려움', emoji: '🦊', think: 16, step: 6, soft: true, pot: true, look: false, fire: 3, noise: 0.9 },
+  { label: '매우 어려움', emoji: '🧊', think: 8, step: 3, soft: true, pot: true, look: true, fire: 5, noise: 0.2 },
+  { label: '아우라파밍', emoji: '😎', think: 3, step: 1, soft: true, pot: true, look: true, fire: 6, noise: 0 },
 ];
 
 const AI = (() => {
