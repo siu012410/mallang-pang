@@ -230,3 +230,17 @@ body[data-screen=game] #bg .grid { animation-duration: 3s; }
 #menu .row button { background: linear-gradient(#3fe6ff, #1a8fd6); color: #fff; box-shadow: 0 4px 0 #0a3a6a; text-shadow: 1px 2px 0 #0a3a6a; }
 #menu .rules, #menu .nick { background: rgba(10,4,32,.7); padding: 6px 14px; border-radius: 8px; }
 #menu input, #lobby input { border-color: #00e5ff; background: #0d0428; }
+
+/* 난이도 고르기 */
+.cp-diff { font-size: 20px; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
+.cpu-pick.lv0 { background: linear-gradient(#2fb86a, #136a3a); border-color: #6dffa8; }
+.cpu-pick.lv1 { background: linear-gradient(#2f8de0, #123f80); border-color: #7ac8ff; }
+.cpu-pick.lv2 { background: linear-gradient(#d0347a, #6a0c3c); border-color: #ff8ac0; }
+.cpu-pick.lv3 { background: linear-gradient(#1a1a1a, #000); border-color: #ffd23d; animation: aura 1.4s ease-in-out infinite; }
+.cpu-pick.lv3 .cp-diff { background: linear-gradient(90deg, #ffe36a, #ff4fd8, #00f0ff, #ffe36a); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: auratext 2s linear infinite; }
+@keyframes aura { 50% { box-shadow: 0 4px 0 #0a0220, 0 0 22px #ffd23d, 0 0 40px rgba(255,79,216,.6); } }
+@keyframes auratext { to { background-position: 300% 0; } }
+.cpu-pick.cleared .cp-diff::after { content: " ✓"; color: #9cff6a; -webkit-text-fill-color: #9cff6a; }
+.cpu-list { grid-template-columns: repeat(4, 1fr); }
+.stagelabel { font-family: "Jua", sans-serif !important; font-size: 20px !important; letter-spacing: 0 !important; }

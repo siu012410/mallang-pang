@@ -119,20 +119,20 @@ function showResult() {
   } else if (S.mode === 'cpu') {
     const won = $('msg0').textContent === '승리!';
     S.cpuWon = won;
-    if (won && S.stage + 1 > +(localStorage.getItem('mlp-clear') || 0)) { localStorage.setItem('mlp-clear', S.stage + 1); renderCpuList(); }
+    if (won) { const c = JSON.parse(localStorage.getItem('mlp-beat') || '[]'); if (!c.includes(S.stage)) { c.push(S.stage); localStorage.setItem('mlp-beat', JSON.stringify(c)); renderCpuList(); } }
     const lv = CPU_STAGES[S.stage];
     if (won && S.stage === CPU_STAGES.length - 1) {
-      $('resTitle').textContent = '🎉 모든 상대를 이겼어요!';
-      $('resText').textContent = `${lv.emoji} ${lv.name}까지 물리쳤어요. 최대 ${b0.maxChain}연쇄`;
-      $('btnAgain').textContent = '처음부터 다시';
+      $('resTitle').textContent = '😎 아우라파밍 성공!';
+      $('resText').textContent = `가장 어려운 ${lv.name}을 이겼어요. 최대 ${b0.maxChain}연쇄`;
+      $('btnAgain').textContent = '한 판 더';
     } else if (won) {
       const nx = CPU_STAGES[S.stage + 1];
-      $('resTitle').textContent = `스테이지 ${S.stage + 1} 클리어!`;
-      $('resText').textContent = `다음 상대: ${nx.emoji} ${nx.name}`;
-      $('btnAgain').textContent = '다음 상대';
+      $('resTitle').textContent = `${lv.label} 클리어!`;
+      $('resText').textContent = `다음은 ${nx.label}: ${nx.emoji} ${nx.name}`;
+      $('btnAgain').textContent = `${nx.label} 도전`;
     } else {
       $('resTitle').textContent = '졌어요…';
-      $('resText').textContent = `${lv.emoji} ${lv.name}에게 다시 도전해요!`;
+      $('resText').textContent = `${lv.label} ${lv.emoji} ${lv.name}에게 다시 도전해요!`;
       $('btnAgain').textContent = '다시 도전';
     }
     $('result').hidden = false;
@@ -152,11 +152,11 @@ function showResult() {
 function updateHeader() {
   $('name0').textContent = S.names[0];
   $('name1').textContent = S.mode === 'solo' ? '' : S.names[1];
-  $('wins').textContent = S.mode === 'solo' ? '혼자 연습' : S.mode === 'cpu' ? `스테이지 ${S.stage + 1}` : `${S.wins[0]} - ${S.wins[1]}`;
+  $('wins').textContent = S.mode === 'solo' ? '혼자 연습' : S.mode === 'cpu' ? CPU_STAGES[S.stage].label : `${S.wins[0]} - ${S.wins[1]}`;
   // 가운데 칸: 스테이지와 상대 얼굴
   if (S.mode === 'cpu') {
     const lv = CPU_STAGES[S.stage];
-    $('stageLabel').textContent = `STAGE ${S.stage + 1}`;
+    $('stageLabel').textContent = lv.label;
     $('portrait').textContent = lv.emoji;
   } else {
     $('stageLabel').textContent = S.mode === 'solo' ? 'ENDLESS' : 'VS';
@@ -167,13 +167,9 @@ function updateHeader() {
 // 경기 전 대사 (오리지널 캐릭터)
 const CPU_LINES = [
   '흐물흐물~ 나랑 같이 놀아 줄 거야?',
-  '하아암… 빨리 끝내고 다시 잘래…',
-  '어머어머! 너 연쇄 할 줄 알아? 나는 진짜 잘하는데~',
   '흥, 꼬리는 하나뿐이어도 실력은 진짜야.',
-  '느려 보여도 내 판은 절대 안 무너진다.',
-  '번쩍! 눈 깜빡하면 벌써 끝나 있을걸?',
   '네 판도 꽁꽁 얼려 줄게. 후후.',
-  '여기까지 오다니 대단하군. 하지만 왕좌는 못 넘긴다!',
+  '아우라 느껴져? 나 이기면 그 아우라 너 가져.',
 ];
 function showTalk() {
   const lv = CPU_STAGES[S.stage];
@@ -263,13 +259,13 @@ document.addEventListener('pointerdown', unlock, { once: true });
 
 // 컴퓨터 상대 고르기
 function renderCpuList() {
-  const best = +(localStorage.getItem('mlp-clear') || 0);   // 이긴 상대 수
+  const beat = JSON.parse(localStorage.getItem('mlp-beat') || '[]');   // 이겨 본 난이도
   const list = $('cpuList'); list.innerHTML = '';
   CPU_STAGES.forEach((lv, i) => {
     const b = document.createElement('button');
-    b.className = 'cpu-pick' + (i < best ? ' cleared' : '');
-    b.innerHTML = `<span class="cp-lv">STAGE ${i + 1}</span><span class="cp-face">${lv.emoji}</span><span class="cp-name">${lv.name}</span>` +
-      `<span class="cp-star">${'★'.repeat(Math.ceil((i + 1) / 2))}</span>`;
+    b.className = 'cpu-pick lv' + i + (beat.includes(i) ? ' cleared' : '');
+    b.innerHTML = `<span class="cp-diff">${lv.label}</span><span class="cp-face">${lv.emoji}</span><span class="cp-name">${lv.name}</span>` +
+      `<span class="cp-star">${'★'.repeat(i + 1)}</span>`;
     b.onclick = () => { SFX.play('select'); S.mode = 'cpu'; S.stage = i; S.cpuWon = false; startMatch(Math.random() * 2 ** 31 | 0); };
     list.appendChild(b);
   });
@@ -302,7 +298,7 @@ $('btnAgain').onclick = () => {
     $('btnAgain').disabled = true; $('btnAgain').textContent = '상대를 기다리는 중…';
     tryStartOnline();
   } else {
-    if (S.mode === 'cpu' && S.cpuWon) S.stage = (S.stage + 1) % CPU_STAGES.length;
+    if (S.mode === 'cpu' && S.cpuWon && S.stage < CPU_STAGES.length - 1) S.stage++;
     S.cpuWon = false;
     startMatch(Math.random() * 2 ** 31 | 0);
   }

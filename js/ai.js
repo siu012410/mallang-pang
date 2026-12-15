@@ -3,16 +3,12 @@
 // 모든 놓을 자리(최대 22곳)를 시뮬레이션해서 연쇄·연결·높이로 점수를 매기고,
 // 사람처럼 회전 → 이동 → 내리기 키를 차례로 누른다.
 
-// 스테이지별 상대 (오리지널 캐릭터)
+// 난이도별 상대 (오리지널 캐릭터)
 const CPU_STAGES = [
-  { name: '꼬마 젤리', emoji: '🍮', think: 40, step: 12, soft: false, pot: false, look: false, fire: 1, noise: 4 },
-  { name: '졸린 버섯', emoji: '🍄', think: 30, step: 10, soft: false, pot: false, look: false, fire: 2, noise: 2.5 },
-  { name: '수다쟁이 구름', emoji: '☁️', think: 24, step: 8, soft: true, pot: true, look: false, fire: 2, noise: 1.5 },
-  { name: '꼬리 여우', emoji: '🦊', think: 18, step: 6, soft: true, pot: true, look: false, fire: 3, noise: 1 },
-  { name: '철벽 거북', emoji: '🐢', think: 14, step: 5, soft: true, pot: true, look: true, fire: 3, noise: 0.6 },
-  { name: '번개 박쥐', emoji: '🦇', think: 10, step: 4, soft: true, pot: true, look: true, fire: 4, noise: 0.4 },
-  { name: '얼음 마녀', emoji: '🧊', think: 8, step: 3, soft: true, pot: true, look: true, fire: 5, noise: 0.2 },
-  { name: '말랑 대왕', emoji: '👑', think: 5, step: 2, soft: true, pot: true, look: true, fire: 6, noise: 0 },
+  { label: '쉬움', name: '꼬마 젤리', emoji: '🍮', think: 36, step: 11, soft: false, pot: false, look: false, fire: 1, noise: 3 },
+  { label: '어려움', name: '꼬리 여우', emoji: '🦊', think: 16, step: 6, soft: true, pot: true, look: false, fire: 3, noise: 0.9 },
+  { label: '매우 어려움', name: '얼음 마녀', emoji: '🧊', think: 8, step: 3, soft: true, pot: true, look: true, fire: 5, noise: 0.2 },
+  { label: '아우라파밍', name: '아우라 대왕', emoji: '😎', think: 3, step: 1, soft: true, pot: true, look: true, fire: 6, noise: 0 },
 ];
 
 const AI = (() => {
