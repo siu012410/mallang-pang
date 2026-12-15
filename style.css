@@ -136,3 +136,97 @@ body { background: #0d0f0c; }
 .talk-text { font-size: 22px; line-height: 1.35; }
 .talk-hint { font-size: 13px; color: #8a7a60; margin-top: 4px; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* ── 미국 오락실 레트로 배경 (해 + 네온 격자) ── */
+body { background: #07021a; }
+#bg { position: fixed; inset: 0; overflow: hidden; z-index: -1;
+  background: linear-gradient(#07021a 0%, #1b0640 38%, #4a0b5e 52%, #07021a 52.2%); }
+#bg .stars { position: absolute; inset: 0 0 48% 0; opacity: .8;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 44% 26%, #9ef 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 30%, #fcf 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 54% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 35% 38%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 46%, #9ef 50%, transparent 51%);
+  animation: twinkle 3s steps(3) infinite; }
+@keyframes twinkle { 50% { opacity: .45; } }
+#bg .sun { position: absolute; left: 50%; bottom: 48%; width: 46vmin; height: 46vmin; transform: translate(-50%, 50%); border-radius: 50%;
+  background: linear-gradient(#ffe95a 0%, #ff9a3c 45%, #ff3c8e 80%);
+  -webkit-mask: linear-gradient(#000 0 50%, transparent 50% 54%, #000 54% 60%, transparent 60% 65%, #000 65% 70%, transparent 70% 76%, #000 76% 80%, transparent 80% 87%, #000 87% 89%, transparent 89%);
+          mask: linear-gradient(#000 0 50%, transparent 50% 54%, #000 54% 60%, transparent 60% 65%, #000 65% 70%, transparent 70% 76%, #000 76% 80%, transparent 80% 87%, #000 87% 89%, transparent 89%);
+  filter: drop-shadow(0 0 40px rgba(255,90,160,.6)); }
+#bg .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 48%; perspective: 300px; perspective-origin: 50% 0; overflow: hidden;
+  background: linear-gradient(#2a0640, #07021a 70%); border-top: 2px solid #ff4fd8; box-shadow: 0 -4px 30px #ff4fd8; }
+#bg .grid { position: absolute; left: -150%; right: -150%; bottom: 0; height: 400%; transform-origin: bottom center; transform: rotateX(78deg);
+  background-image: linear-gradient(90deg, rgba(0,240,255,.75) 2px, transparent 2px), linear-gradient(rgba(0,240,255,.75) 2px, transparent 2px);
+  background-size: 60px 60px; animation: gridmove 1.2s linear infinite; }
+@keyframes gridmove { to { background-position: 0 60px; } }
+@media (prefers-reduced-motion: reduce) { #bg .grid, #bg .stars, .t-blobs i, .t-press { animation: none !important; } }
+
+/* 게임 중엔 배경을 어둡게 깔아 필드가 잘 보이게 */
+#game { background: rgba(5,2,18,.62); }
+body[data-screen=game] #bg .grid { animation-duration: 3s; }
+
+/* ── 시작 화면 ── */
+#title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; cursor: pointer; text-align: center; padding: 20px;
+  transition: opacity .45s, transform .45s; }
+#title[hidden] { display: none; }
+#title.out { opacity: 0; transform: scale(1.15); }
+.t-logo { position: relative; transform: rotate(-4deg); animation: logoin .9s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes logoin { from { transform: rotate(-4deg) scale(.2); opacity: 0; } }
+.t-en { font-family: "Press Start 2P", monospace; font-size: clamp(38px, 9vw, 92px); line-height: 1.12; letter-spacing: 2px;
+  background: linear-gradient(#ffffff 0%, #bff5ff 30%, #2f7bff 49%, #0a0a3a 50%, #ff8a2a 52%, #ffe36a 75%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+  filter: drop-shadow(4px 4px 0 #ff2fa8) drop-shadow(4px 4px 0 #5a0a8a) drop-shadow(0 0 18px rgba(255,80,200,.6)); }
+.t-ko { position: absolute; right: -14px; bottom: -34px; transform: rotate(-6deg); font-family: "Jua", sans-serif; font-size: clamp(30px, 5vw, 52px);
+  color: #ffe36a; text-shadow: 3px 3px 0 #ff2fa8, 6px 6px 0 #3a0660; }
+.t-tag { margin-top: 30px; font-family: "Press Start 2P", monospace; font-size: clamp(11px, 1.8vw, 16px); color: #00f0ff; text-shadow: 0 0 10px #00f0ff; letter-spacing: 2px; }
+.t-press { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 3vw, 28px); color: #fff; text-shadow: 3px 3px 0 #ff2fa8; margin-top: 18px;
+  animation: blink 1s steps(2) infinite; }
+.t-hint { font-size: 15px; color: #c9b6ff; }
+.t-copy { position: absolute; bottom: 18px; left: 0; right: 0; font-family: "Press Start 2P", monospace; font-size: 10px; color: #a690d8; letter-spacing: 1px; }
+.t-blobs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.t-blobs i { position: absolute; width: 64px; height: 64px; border-radius: 50%; top: -80px; animation: blobfall 7s linear infinite;
+  box-shadow: inset -8px -10px 0 rgba(0,0,0,.18), inset 8px 8px 0 rgba(255,255,255,.35); }
+.t-blobs i::before, .t-blobs i::after { content: ""; position: absolute; top: 24px; width: 9px; height: 14px; border-radius: 50%; background: #1a1030; }
+.t-blobs i::before { left: 18px; } .t-blobs i::after { right: 18px; }
+.t-blobs .b1 { left: 8%;  background: #ff4f6d; animation-delay: 0s; }
+.t-blobs .b2 { left: 22%; background: #4fd36a; animation-delay: 2.6s; width: 52px; height: 52px; }
+.t-blobs .b3 { left: 76%; background: #4f8dff; animation-delay: 1.2s; }
+.t-blobs .b4 { left: 88%; background: #ffd23d; animation-delay: 4.1s; width: 52px; height: 52px; }
+.t-blobs .b5 { left: 62%; background: #b866ff; animation-delay: 5.4s; }
+@keyframes blobfall { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(115vh) rotate(25deg); } }
+
+/* ── 메뉴: 오락실 네온 스타일 ── */
+#menu { justify-content: flex-start; padding-top: 28px; }
+#menu .logo { font-family: "Press Start 2P", monospace; font-size: clamp(22px, 4.5vw, 40px); letter-spacing: 1px;
+  background: linear-gradient(#fff 0%, #bff5ff 35%, #2f7bff 50%, #ff8a2a 52%, #ffe36a 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(3px 3px 0 #ff2fa8) drop-shadow(0 0 12px rgba(255,80,200,.5)); text-shadow: none; margin-bottom: 4px; }
+#menu .card, #lobby .card { background: rgba(10,4,32,.82); border: 3px solid #00e5ff; border-radius: 8px;
+  box-shadow: 0 0 0 3px #1a0640, 0 0 22px rgba(0,229,255,.35), inset 0 0 18px rgba(0,229,255,.12); }
+#menu .card h2, #lobby .card h2 { font-family: "Press Start 2P", monospace; font-size: 16px; color: #ffe36a; text-shadow: 2px 2px 0 #ff2fa8; line-height: 1.6; }
+#menu .card h2 small { display: block; font-family: "Jua", sans-serif; font-size: 15px; color: #c9b6ff; text-shadow: none; }
+.cpu-card { width: min(720px, 96vw); border-color: #ff4fd8 !important; box-shadow: 0 0 0 3px #1a0640, 0 0 26px rgba(255,79,216,.45), inset 0 0 18px rgba(255,79,216,.12) !important; }
+.cpu-sub { margin: -4px 0 10px; color: #e3d6ff; }
+.cpu-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 620px) { .cpu-list { grid-template-columns: repeat(2, 1fr); } }
+.cpu-pick { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px 8px; border-radius: 8px;
+  background: linear-gradient(#2a0b5c, #14052e); color: #fff; border: 2px solid #6a3ad0; box-shadow: 0 4px 0 #0a0220; }
+.cpu-pick:hover, .cpu-pick:focus-visible { border-color: #ffe36a; box-shadow: 0 4px 0 #0a0220, 0 0 14px rgba(255,227,106,.6); outline: none; }
+.cpu-pick:active { box-shadow: 0 1px 0 #0a0220; }
+.cp-lv { font-family: "Press Start 2P", monospace; font-size: 9px; color: #00f0ff; }
+.cp-face { font-size: 38px; line-height: 1.15; }
+.cp-name { font-size: 16px; }
+.cp-star { font-size: 11px; color: #ffd23d; letter-spacing: 1px; }
+.cpu-pick.cleared { border-color: #4fd36a; }
+.cpu-pick.cleared .cp-lv::after { content: " ✓"; color: #4fd36a; }
+#menu button.big, #lobby button.big { background: linear-gradient(#ff7ad9, #d61f9e); color: #fff; box-shadow: 0 5px 0 #6a0a52; text-shadow: 1px 2px 0 #6a0a52; }
+#menu .row button { background: linear-gradient(#3fe6ff, #1a8fd6); color: #fff; box-shadow: 0 4px 0 #0a3a6a; text-shadow: 1px 2px 0 #0a3a6a; }
+#menu .rules, #menu .nick { background: rgba(10,4,32,.7); padding: 6px 14px; border-radius: 8px; }
+#menu input, #lobby input { border-color: #00e5ff; background: #0d0428; }

@@ -3,21 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>말랑팡 - 친구랑 하는 연쇄 대전 퍼즐</title>
+<title>말랑 말랑 - 친구랑 하는 연쇄 대전 퍼즐</title>
 <meta name="description" content="말랑이 4개를 이어 터뜨리고 연쇄로 친구에게 방해 말랑이를 보내는 온라인 대전 퍼즐 게임">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<section id="menu" class="screen">
-  <h1 class="logo">말랑<span>팡</span></h1>
-  <p class="sub">같은 색 4개를 이어 터뜨리고, 연쇄로 친구를 묻어버리자!</p>
+<div id="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="floor"><div class="grid"></div></div></div>
+
+<section id="title" class="screen">
+  <div class="t-blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>
+  <div class="t-logo">
+    <div class="t-en">MALLANG<br>MALLANG</div>
+    <div class="t-ko">말랑 말랑</div>
+  </div>
+  <div class="t-tag">★ SUPER CHAIN PUZZLE ★</div>
+  <div class="t-press">PRESS START</div>
+  <div class="t-hint">아무 키나 누르거나 화면을 눌러요</div>
+  <div class="t-copy">© 2026 MALLANG SOFT &nbsp;·&nbsp; 1-2 PLAYERS</div>
+</section>
+
+<section id="menu" class="screen" hidden>
+  <h1 class="logo">MALLANG MALLANG</h1>
   <label class="nick">닉네임 <input id="nick" maxlength="10" autocomplete="off"></label>
 
+  <div class="card cpu-card">
+    <h2>1P VS CPU <small>컴퓨터 대전</small></h2>
+    <p class="cpu-sub">상대를 골라요. 이기면 다음 상대가 나와요!</p>
+    <div id="cpuList" class="cpu-list"></div>
+  </div>
+
   <div class="card">
-    <h2>온라인 대전</h2>
+    <h2>ONLINE <small>친구랑 온라인 대전</small></h2>
     <button id="btnHost" class="big">방 만들기</button>
     <div class="join">
       <input id="joinCode" placeholder="방 코드 5자리" maxlength="5" autocomplete="off" spellcheck="false">
@@ -26,7 +45,6 @@
   </div>
 
   <div class="row">
-    <button id="btnCpu" class="big">컴퓨터 대전</button>
     <button id="btnLocal">한 키보드로 2인</button>
     <button id="btnSolo">혼자 연습</button>
   </div>

@@ -35,7 +35,7 @@ document.querySelectorAll('#touch [data-k]').forEach(b => {
 
 // ── 상태 ──
 const S = {
-  screen: 'menu', mode: null, boards: [], remote: null,
+  screen: 'title', mode: null, boards: [], remote: null,
   count: 0, goFlash: 0, ended: false, paused: false, frame: 0,
   wins: [0, 0], names: ['나', '친구'], myReady: false, oppReady: false,
   rules: localStorage.getItem('mlp-rules') || 'classic', stage: 0, ai: null, cpuWon: false,
@@ -43,7 +43,8 @@ const S = {
 const ctx = { b0: $('b0').getContext('2d'), b1: $('b1').getContext('2d'), n0: $('n0').getContext('2d'), n1: $('n1').getContext('2d') };
 
 function show(id) {
-  for (const s of ['menu', 'lobby', 'game']) $(s).hidden = s !== id;
+  for (const s of ['title', 'menu', 'lobby', 'game']) $(s).hidden = s !== id;
+  document.body.dataset.screen = id;
   S.screen = id;
   if (id === 'game') layout();
 }
@@ -118,6 +119,7 @@ function showResult() {
   } else if (S.mode === 'cpu') {
     const won = $('msg0').textContent === '승리!';
     S.cpuWon = won;
+    if (won && S.stage + 1 > +(localStorage.getItem('mlp-clear') || 0)) { localStorage.setItem('mlp-clear', S.stage + 1); renderCpuList(); }
     const lv = CPU_STAGES[S.stage];
     if (won && S.stage === CPU_STAGES.length - 1) {
       $('resTitle').textContent = '🎉 모든 상대를 이겼어요!';
@@ -259,7 +261,31 @@ addEventListener('resize', layout);
 const unlock = () => SFX.unlock();
 document.addEventListener('pointerdown', unlock, { once: true });
 
-$('btnCpu').onclick = () => { S.mode = 'cpu'; S.stage = 0; startMatch(Math.random() * 2 ** 31 | 0); };
+// 컴퓨터 상대 고르기
+function renderCpuList() {
+  const best = +(localStorage.getItem('mlp-clear') || 0);   // 이긴 상대 수
+  const list = $('cpuList'); list.innerHTML = '';
+  CPU_STAGES.forEach((lv, i) => {
+    const b = document.createElement('button');
+    b.className = 'cpu-pick' + (i < best ? ' cleared' : '');
+    b.innerHTML = `<span class="cp-lv">STAGE ${i + 1}</span><span class="cp-face">${lv.emoji}</span><span class="cp-name">${lv.name}</span>` +
+      `<span class="cp-star">${'★'.repeat(Math.ceil((i + 1) / 2))}</span>`;
+    b.onclick = () => { SFX.play('select'); S.mode = 'cpu'; S.stage = i; S.cpuWon = false; startMatch(Math.random() * 2 ** 31 | 0); };
+    list.appendChild(b);
+  });
+}
+renderCpuList();
+
+// 시작 화면: 아무 키나 누르면 메뉴로
+function leaveTitle() {
+  if (S.screen !== 'title') return;
+  SFX.unlock(); SFX.play('coin');
+  $('title').classList.add('out');
+  setTimeout(() => { $('title').classList.remove('out'); show('menu'); }, 450);
+}
+addEventListener('keydown', e => { if (S.screen === 'title' && !e.repeat) leaveTitle(); });
+$('title').addEventListener('pointerdown', leaveTitle);
+document.body.dataset.screen = S.screen;
 document.querySelectorAll('input[name=rules]').forEach(r => {
   if (r.value === S.rules) r.checked = true;
   r.onchange = () => { S.rules = r.value; localStorage.setItem('mlp-rules', r.value); };

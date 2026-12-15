@@ -31,7 +31,9 @@ const SFX = (() => {
         case 'allclear': [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.18, 'triangle', 0.12, 0, i * 0.08)); break;
         case 'lose': [392, 330, 262, 196].forEach((f, i) => tone(f, 0.25, 'triangle', 0.12, 0.9, i * 0.15)); break;
         case 'win': [523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, 0.2, 'square', 0.06, 0, i * 0.11)); break;
-        case 'ready': tone(660, 0.12, 'square', 0.06); break;
+        case 'coin': tone(988, 0.08, 'square', 0.07); tone(1319, 0.35, 'square', 0.07, 0, 0.08); break;
+        case 'select': tone(880, 0.05, 'square', 0.05); tone(1175, 0.08, 'square', 0.05, 0, 0.05); break;
+        case 'ready':tone(660, 0.12, 'square', 0.06); break;
         case 'go': tone(990, 0.3, 'square', 0.07); tone(1320, 0.3, 'triangle', 0.06, 0, 0.05); break;
       }
     } catch (e) { }
