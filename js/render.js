@@ -93,7 +93,7 @@ function drawStar(ctx, x, y, R, r) {
 }
 
 function drawTray(ctx, n) {
-  ctx.fillStyle = '#0b100e'; ctx.fillRect(0, 0, FW, TRAY);
+  ctx.fillStyle = '#2a1f6e'; ctx.fillRect(0, 0, FW, TRAY);
   const UNITS = [[720, 'crown'], [360, 'moon'], [180, 'star'], [30, 'rock'], [6, 'big'], [1, 'small']];
   const icons = [];
   for (const [u, k] of UNITS) while (n >= u && icons.length < 6) { icons.push(k); n -= u; }
@@ -112,7 +112,7 @@ function drawTray(ctx, n) {
       ctx.fillStyle = '#ffd23d'; drawStar(ctx, x, y, 15, 6.5); ctx.fill(); ctx.strokeStyle = '#b07800'; ctx.lineWidth = 2; ctx.stroke();
     } else if (k === 'moon') {
       ctx.fillStyle = '#ffe680'; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill();
-      ctx.fillStyle = '#0b100e'; ctx.beginPath(); ctx.arc(x + 7, y - 4, 12, 0, 7); ctx.fill();
+      ctx.fillStyle = '#2a1f6e'; ctx.beginPath(); ctx.arc(x + 7, y - 4, 12, 0, 7); ctx.fill();
     } else if (k === 'crown') {
       ctx.fillStyle = '#ffc93a'; ctx.beginPath();
       ctx.moveTo(x - 15, y + 11); ctx.lineTo(x - 15, y - 8); ctx.lineTo(x - 7, y); ctx.lineTo(x, y - 13); ctx.lineTo(x + 7, y); ctx.lineTo(x + 15, y - 8); ctx.lineTo(x + 15, y + 11); ctx.closePath(); ctx.fill();
@@ -129,10 +129,10 @@ function fieldTexture() {
   const c = document.createElement('canvas'); c.width = FW; c.height = FH;
   const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, FH);
-  g.addColorStop(0, '#16201c'); g.addColorStop(1, '#0b100e');
+  g.addColorStop(0, '#4a3aa6'); g.addColorStop(1, '#33277a');
   x.fillStyle = g; x.fillRect(0, 0, FW, FH);
   const r = mulberry32(7);
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 0; i++) {
     const px = r() * FW, py = r() * FH, rr = 6 + r() * 16;
     x.fillStyle = `rgba(${120 + r() * 60 | 0},${150 + r() * 50 | 0},${120 + r() * 40 | 0},${0.025 + r() * 0.03})`;
     x.beginPath(); x.ellipse(px, py, rr, rr * (0.6 + r() * 0.4), r() * 3, 0, 7); x.fill();
@@ -238,7 +238,7 @@ function drawBoard(ctx, s, frame) {
 function drawNext(ctx, s, frame) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = '#0b100e'; roundRect(ctx, 2, 2, ctx.canvas.width - 4, ctx.canvas.height - 4, 8); ctx.fill();
+  ctx.fillStyle = '#3a2d8a'; roundRect(ctx, 2, 2, ctx.canvas.width - 4, ctx.canvas.height - 4, 8); ctx.fill();
   if (!s || !s.n) return;
   const draw = (pair, cx, top, sc) => {
     ctx.save(); ctx.translate(cx, top); ctx.scale(sc, sc);
